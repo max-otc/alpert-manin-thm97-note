@@ -7,9 +7,9 @@
 
 In *Configuration spaces of disks in a strip, twisted algebras, persistence, and other stories* (*Geometry & Topology* 28 (2024) 641–699, §9.2, pp. 690–691; `arXiv:2107.04574v2`), Hannah Alpert and Fedor Manin define the cellular complex $\operatorname{ucell}(n, w)$ for the unordered configuration space of $n$ open unit-diameter disks in an infinite strip of width $w$ (macro `\ucel` in the arXiv source). Its cells are compositions $(b_1, \dots, b_r)$ of $n$ with $1 \le b_i \le w$, written $\circ^{b_1} \mid \cdots \mid \circ^{b_r}$, of homological degree $\sum (b_i - 1) = n - r$.
 
-In §9.2 (Definition, p. 690), two consecutive blocks form a *leader–follower pair in characteristic $p$* if they have the form $\circ^1 \mid \circ^{2k'}$ or $\circ^{2p^k} \mid \circ^{2p^k(a-1)}$ with $k \ge 0$ and $p \nmid a$, assigned disjointly from left to right. **Theorem 9.7** (p. 691) states:
+In §9.2 (Definition, p. 690), two consecutive blocks form a *leader–follower pair in characteristic $p$* if they have the form $\circ^1 \mid \circ^{2k'}$ for some $k'$ ($k' \ge 1$, nonempty follower) or $\circ^{2p^k} \mid \circ^{2p^k(a-1)}$ for some $k \ge 0$ and $a$ not divisible by $p$ ($a \ge 2$, nonempty follower), assigned disjointly from left to right. **Theorem 9.7** (p. 691, first two sentences) states:
 
-> For each prime $p$, there is a discrete gradient vector field on $\operatorname{ucell}(n, w)$ with $\mathbb{F}_p$ coefficients such that the critical cells are in bijection with a basis for $H_*(\operatorname{ucell}(n, w); \mathbb{F}_p)$. The critical cells are those with the properties that every leader–follower pair has total weight greater than $w$, and every block that is not a follower is either $\circ^1$ or has the form $\circ^{2p^k}$ for some $k \ge 0$.
+> For each prime $p$, there is a discrete gradient vector field on $\operatorname{ucell}(n, w)$ with $\mathbb{F}_p$ coefficients such that the critical cells are in bijection with a basis for $H_*(\operatorname{ucell}(n, w); \mathbb{F}_p)$. The critical cells are those with the properties that every leader–follower pair has total weight greater than $w$, and every block that is not a follower is either $\circ^1$ or has the form $\circ^{2p^k}$ for some $k \ge 0$. [...]
 
 ## 2. The Counterexample
 
@@ -17,14 +17,14 @@ In §9.2 (Definition, p. 690), two consecutive blocks form a *leader–follower 
 
 ### Hand-checkable first case: $(n, w, p) = (6, 4, 3)$
 
-In $\operatorname{ucell}(6, 4)$, the 4-cells (2 blocks, each of weight $\le 4$) are $(\circ^2 \mid \circ^4)$, $(\circ^4 \mid \circ^2)$, and $(\circ^3 \mid \circ^3)$. By Lemma 9.1, $\partial(\circ^2) = 0$ (degree $1$, odd) and $\partial(\circ^4) = \binom{2}{1}(\circ^2 \mid \circ^2) = 2(\circ^2 \mid \circ^2)$. By the graded Leibniz rule:
+In $\operatorname{ucell}(6, 4)$, the 4-cells (2 blocks, each of weight $\le 4$) are $(\circ^2 \mid \circ^4)$, $(\circ^4 \mid \circ^2)$, and $(\circ^3 \mid \circ^3)$. By Lemma 9.1, $\partial(\circ^2) = 0$ (Lemma 9.1: $k = 1$ and $m - k = 1$ are both odd) and $\partial(\circ^4) = \binom{2}{1}(\circ^2 \mid \circ^2) = 2(\circ^2 \mid \circ^2)$. By the graded Leibniz rule:
 $$\partial(\circ^2 \mid \circ^4) = -2(\circ^2 \mid \circ^2 \mid \circ^2), \qquad \partial(\circ^4 \mid \circ^2) = +2(\circ^2 \mid \circ^2 \mid \circ^2).$$
 Hence $\beta_{3,1} := (\circ^2 \mid \circ^4) + (\circ^4 \mid \circ^2)$ satisfies $\partial(\beta_{3,1}) = 0$ over $\mathbb{Z}$ and over $\mathbb{F}_3$. Since $w = 4 < 6$, there are no 5-cells ($C_5 = 0$; at $w = 5$ still $C_5 = 0$; at $w = 6$ the sole 5-cell $\circ^6$ has $\partial(\circ^6) = 3(\circ^2 \mid \circ^4) + 3(\circ^4 \mid \circ^2) \equiv 0 \pmod 3$). Therefore:
 $$\beta_4(\operatorname{ucell}(6, w); \mathbb{F}_3) = 1 \qquad (w \in \{4, 5, 6\}).$$
 
 Under Theorem 9.7, a 2-block critical cell of total weight $6$ requires either non-follower blocks (only $\circ^1, \circ^2$ have weight $\le 4$) or a leader–follower pair $\circ^2 \mid \circ^4$ with $2 + 4 = 2 \cdot 3$, which is excluded because $3 \mid 3$. Theorem 9.7 therefore predicts **0** critical cells in degree $4$ (and contradicts the Universal Coefficient Theorem against Theorem 9.3, which gives $\beta_4(\operatorname{ucell}(6, w); \mathbb{Q}) = 1$ for $w \in \{4, 5\}$).
 
-**Root cause:** Alpert–Manin's informal left-to-right discrete Morse rule maps *both* $(\circ^2 \mid \circ^4)$ (merging/splitting the $\circ^4$ block) and $(\circ^4 \mid \circ^2)$ to the same lower cell $(\circ^2 \mid \circ^2 \mid \circ^2)$, so the pairing is not a valid matching.
+**Root cause:** The informal left-to-right rule sends both $(\circ^2 \mid \circ^4)$ and $(\circ^4 \mid \circ^2)$ to $(\circ^2 \mid \circ^2 \mid \circ^2)$. Under the formal ordering, $(\circ^2 \mid \circ^2 \mid \circ^2)$ pairs with $(\circ^4 \mid \circ^2)$ only, so $(\circ^2 \mid \circ^4)$ is critical and absent from the stated list.
 
 ### General odd-prime family
 
@@ -55,7 +55,7 @@ lean HardDisksStrip.lean
 
 - **What `HardDisksStrip.lean` checks (zero `sorry`, standard axioms `{propext, Classical.choice, Quot.sound}` only):**
   - `del_o2p_zero_mod_p`: for every prime $p \ge 2$ (stated via Euclid's lemma), $p \mid c(2p, k)$ for all $k$ and $c(2p, 2) = p$, giving $\partial(\circ^{2p}) \equiv 0 \pmod p$ and leading Bockstein coefficient $1 \pmod p$.
-  - `del_o6_zero_mod_3`, `del_o10_zero_mod_5`, `bockstein_3_1_is_cycle`, `bockstein_3_1_leading_nonzero_mod_3`, `bockstein_5_1_is_cycle`: scalar boundary-cancellation arithmetic for $\beta_{3,1}$ and $\beta_{5,1}$.
+  - `del_o6_zero_mod_3`, `del_o10_zero_mod_5`, `bockstein_3_1_is_cycle`, `bockstein_3_1_leading_nonzero_mod_3`, `bockstein_5_1_is_cycle`: scalar sign-cancellation arithmetic for $\beta_{3,1}$ ($-x + x = 0$, signs as in §3 of `NOTE.pdf`) and $\beta_{5,1}$.
   - `even_poincare_denominator_cancel` and `bettiQ_w4_certified`: denominator cancellation for the even-$w$ rational Poincaré series and 7 spot-checked recurrence values.
 - **What `HardDisksStrip.lean` does NOT check:** It covers **coefficient arithmetic only**. It does not formalize the chain complex $\operatorname{ucell}(n, w)$, homology groups, the Universal Coefficient Theorem, or Alpert–Manin's discrete Morse matching rule. The homological proof is in [`NOTE.pdf`](NOTE.pdf) and checked directly by matrix ranks in [`verify.py`](verify.py).
 
@@ -63,4 +63,4 @@ lean HardDisksStrip.lean
 
 Novelty check (2026-12-13 10:22 ET): targeted search of `arXiv:2107.04574` (v1 and v2 TeX sources), the published *Geometry & Topology* 28 (2024) 641–699 page and PDF (MSP), zbMATH Open (Zbl 1554.55005), OpenAlex, Semantic Scholar, arXiv, and the TeX sources of 18 citing preprints from 2023–2026 found no published erratum or prior report that Theorem 9.7 fails for odd primes $p$.
 
-- **Credits:** This note builds directly on the cellular model $\operatorname{ucell}(n, w)$, boundary formula (Lemma 9.1), and characteristic-0 discrete Morse basis (Theorem 9.3) of **Hannah Alpert and Fedor Manin** (*Geom. Topol.* 28 (2024) 641–699), following Alpert–Kahle–MacPherson (*J. Appl. Comput. Topol.* 2021). We also acknowledge **Nicholas Wawrykow** (*J. Topol. Anal.* 2024, *Proc. AMS Ser. B* 2024, *Bull. London Math. Soc.* 2026), whose work on configuration spaces of disks in a strip cites Theorems 9.3 and 9.7.
+- **Credits:** This note builds directly on the cellular model $\operatorname{ucell}(n, w)$, boundary formula (Lemma 9.1), and characteristic-0 discrete Morse basis (Theorem 9.3) of **Hannah Alpert and Fedor Manin** (*Geom. Topol.* 28 (2024) 641–699), following Alpert–Kahle–MacPherson (*J. Appl. Comput. Topol.* 5 (2021) 357–390). We also acknowledge **Nicholas Wawrykow**, whose paper *The sequential (distributional) topological complexity of the ordered configuration space of disks in a strip* (*Bull. London Math. Soc.* 58 (2026), `arXiv:2412.19943`) cites Theorems 9.3 and 9.7.
